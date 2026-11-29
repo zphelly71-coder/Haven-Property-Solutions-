@@ -420,7 +420,28 @@ header p {
     0 0 0 2px rgba(197, 161, 91, 0.3),
     0 7px 20px rgba(197, 161, 91, 0.45);
 }
+/* Smooth, phone-friendly property photo gallery */
+.thumbnails {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
 
+.thumbnails img {
+  scroll-snap-align: start;
+}
+
+@media (max-width: 600px) {
+  .thumbnails {
+    gap: 10px;
+    padding: 8px 4px 14px;
+  }
+
+  .thumbnails img {
+    width: 100px;
+    height: 74px;
+  }
+}
 .price {
   font-size: 28px;
   font-weight: 800;
