@@ -1357,11 +1357,15 @@ fetch("https://haven-property-solutions-api.onrender.com/api/health")
         <option value="Farm">Farm</option>
       </select>
 
-      <label for="filter-min-price">Minimum price (KSh)</label>
+      <label for="filter-min-price" id="filter-min-price-label">
+  Minimum price (KSh)
+</label>
       <input type="number" id="filter-min-price" min="0"
              placeholder="Minimum budget">
 
-      <label for="filter-max-price">Maximum price (KSh)</label>
+     <label for="filter-max-price" id="filter-max-price-label">
+  Maximum price (KSh)
+</label>
       <input type="number" id="filter-max-price" min="0"
              placeholder="Maximum budget">
 
@@ -2237,15 +2241,48 @@ updateFavoritesFilterButton();
     });
   });
 const purposeFilter = document.getElementById("filter-purpose");
+  function updatePriceFilterLabels() {
+  const purpose = purposeFilter
+    ? purposeFilter.value
+    : "all";
+
+  let labelText = "price";
+
+  if (purpose === "short-stay") {
+    labelText = "nightly budget";
+  } else if (purpose === "rent") {
+    labelText = "rental budget";
+  } else if (purpose === "sale") {
+    labelText = "purchase budget";
+  }
+
+  const minLabel =
+    document.getElementById("filter-min-price-label");
+  const maxLabel =
+    document.getElementById("filter-max-price-label");
+
+  if (minLabel) {
+    minLabel.textContent =
+      "Minimum " + labelText + " (KSh)";
+  }
+
+  if (maxLabel) {
+    maxLabel.textContent =
+      "Maximum " + labelText + " (KSh)";
+  }
+}
 
 if (purposeFilter) {
   selectedPurpose = purposeFilter.value || "short-stay";
 
   purposeFilter.addEventListener("change", () => {
     selectedPurpose = purposeFilter.value;
+    updatePriceFilterLabels();
     loadProperties();
   });
 }
+
+updatePriceFilterLabels();
  document.querySelectorAll(".option-card[data-purpose]")
   .forEach(card => {
     card.addEventListener("click", event => {
@@ -2260,6 +2297,7 @@ if (purposeFilter) {
       }
 
       selectedPurpose = purpose;
+      updatePriceFilterLabels();
       loadProperties();
 
       document.getElementById("properties-list")
@@ -2282,6 +2320,7 @@ document.getElementById("clear-advanced-filters")
 if (resetPurposeFilter) {
   resetPurposeFilter.value = "all";
 selectedPurpose = "all";
+  updatePriceFilterLabels();
 }
 
     const sortControl = document.getElementById("Halwek-sort");
