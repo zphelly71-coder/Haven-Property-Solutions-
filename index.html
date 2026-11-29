@@ -1886,7 +1886,7 @@ card.appendChild(whatsappButton);
   }
 }
   // Load selected published properties into the Featured section
-async function loadFeaturedProperties() {
+window.loadFeaturedProperties = async function () {
   const status = document.getElementById("featured-properties-status");
   const list = document.getElementById("featured-properties-list");
 
@@ -2001,9 +2001,8 @@ async function loadFeaturedProperties() {
     status.textContent =
       "Featured properties are temporarily unavailable.";
   }
-}
-
-loadFeaturedProperties();
+};
+window.loadFeaturedProperties();
 document.querySelectorAll('.site-links a[data-purpose="short-stay"]')
   .forEach(link => {
     link.addEventListener("click", () => {
