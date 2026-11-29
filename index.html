@@ -1906,12 +1906,31 @@ detailsButton.style.textDecoration = "none";
 location.className = "property-location";
 location.textContent = "Location: " + (property.location || "Not specified");
 
-      const price = document.createElement("p");
-      price.className = "property-price";
-      price.textContent = property.price != null
-        ? "Price: KSh " + Number(property.price).toLocaleString("en-KE") +
-          (property.pricePeriod ? "/" + property.pricePeriod : "")
-        : "Price: Contact us";
+     const price = document.createElement("p");
+price.className = "property-price";
+
+const purpose = String(property.listingPurpose || "")
+  .trim()
+  .toLowerCase();
+
+const isShortStay = [
+  "short-stay",
+  "short stay",
+  "airbnb"
+].includes(purpose);
+
+if (isShortStay && property.nightlyRate != null) {
+  price.textContent =
+    "Nightly rate: KSh " +
+    Number(property.nightlyRate).toLocaleString("en-KE") +
+    " / night";
+} else {
+  price.textContent = property.price != null
+    ? "Price: KSh " +
+      Number(property.price).toLocaleString("en-KE") +
+      (property.pricePeriod ? "/" + property.pricePeriod : "")
+    : "Price: Contact us";
+}
 
       const description = document.createElement("p");
 description.className = "property-description";
