@@ -1885,6 +1885,125 @@ card.appendChild(whatsappButton);
     status.textContent = "Unable to load properties. Please try again later.";
   }
 }
+  // Load selected published properties into the Featured section
+async function loadFeaturedProperties() {
+  const status = document.getElementById("featured-properties-status");
+  const list = document.getElementById("featured-properties-list");
+
+  if (!status || !list) return;
+
+  try {
+    const response = await fetch(
+      "https://haven-property-solutions-api.onrender.com/api/properties"
+    );
+
+    if (!response.ok) {
+      throw new Error("Unable to load featured properties");
+    }
+
+    const data = await response.json();
+
+    const featured = (Array.isArray(data.properties)
+      ? data.properties
+      : []
+    )
+      .filter(property =>
+        String(property.status || "").trim().toLowerCase() === "published"
+      )
+      .sort((a, b) =>
+        new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+      )
+      .slice(0, 3);
+
+    list.replaceChildren();
+
+    if (featured.length === 0) {
+      status.textContent = "Featured properties will appear here soon.";
+      return;
+    }
+
+    featured.forEach(property => {
+      const card = document.createElement("div");
+      card.className = "property";
+
+      const badge = document.createElement("p");
+      badge.className = "property-status-badge";
+      badge.textContent = "FEATURED";
+      card.appendChild(badge);
+
+      const images = Array.isArray(property.images)
+        ? property.images.filter(
+            image => typeof image === "string" && image.trim()
+          )
+        : [];
+
+      if (images.length > 0) {
+        const photo = document.createElement("img");
+        photo.src = images[0];
+        photo.alt = property.title || "Featured property";
+        photo.loading = "lazy";
+
+        photo.onerror = () => {
+          photo.style.display = "none";
+        };
+
+        card.appendChild(photo);
+      }
+
+      const title = document.createElement("h3");
+      title.textContent = property.title || "Property listing";
+
+      const location = document.createElement("p");
+      location.className = "property-location";
+      location.textContent =
+        "Location: " + (property.location || "Not specified");
+
+      const isShortStay = [
+        "short-stay",
+        "short stay",
+        "airbnb"
+      ].includes(
+        String(property.listingPurpose || "").trim().toLowerCase()
+      );
+
+      const amount = isShortStay
+        ? property.nightlyRate
+        : property.price;
+
+      const price = document.createElement("p");
+      price.className = "property-price";
+      price.textContent =
+        amount != null
+          ? "Price: KSh " +
+            Number(amount).toLocaleString("en-KE") +
+            (isShortStay
+              ? " / night"
+              : property.pricePeriod
+                ? "/" + property.pricePeriod
+                : "")
+          : "Price: Contact us";
+
+      const detailsButton = document.createElement("a");
+      detailsButton.className = "button";
+      detailsButton.href =
+        "./property.html?id=" +
+        encodeURIComponent(
+          String(property._id || property.id || "")
+        );
+      detailsButton.textContent = "View Property";
+
+      card.append(title, location, price, detailsButton);
+      list.appendChild(card);
+    });
+
+    status.textContent = "Explore our featured property selection";
+  } catch (error) {
+    status.textContent =
+      "Featured properties are temporarily unavailable.";
+  }
+}
+
+loadFeaturedProperties();
 document.querySelectorAll('.site-links a[data-purpose="short-stay"]')
   .forEach(link => {
     link.addEventListener("click", () => {
