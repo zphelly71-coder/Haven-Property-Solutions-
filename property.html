@@ -728,7 +728,29 @@ async function loadPropertyDetails() {
         "This property could not be found or is no longer available.";
       return;
     }
+const pageTitle =
+  (property.title || "Property Details") +
+  " | HALWEK Property Solutions";
 
+document.title = pageTitle;
+
+const metaDescription = document.querySelector(
+  'meta[name="description"]'
+);
+
+if (metaDescription) {
+  const descriptionParts = [
+    property.title,
+    property.location,
+    property.listingPurpose,
+    property.description
+  ].filter(Boolean);
+
+  metaDescription.setAttribute(
+    "content",
+    descriptionParts.join(" - ").slice(0, 155)
+  );
+}
     content.replaceChildren();
 
     const title = document.createElement("h1");
