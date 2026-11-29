@@ -824,6 +824,23 @@ function handleViewerKey(event) {
     closeViewer();
   }
 }
+    const closeButton = document.createElement("button");
+closeButton.type = "button";
+closeButton.textContent = "×";
+closeButton.setAttribute("aria-label", "Close enlarged photo");
+
+closeButton.style.cssText =
+  "position:absolute;top:18px;right:22px;" +
+  "width:44px;height:44px;border:1px solid #c5a15b;" +
+  "border-radius:50%;background:#142b46;color:#fff;" +
+  "font-size:32px;line-height:1;cursor:pointer;z-index:1";
+
+closeButton.addEventListener("click", (event) => {
+  event.stopPropagation();
+  closeViewer();
+});
+
+viewer.appendChild(closeButton);    
   viewer.addEventListener("click", closeViewer);
         viewer.addEventListener("keydown", handleViewerKey);
  document.addEventListener("keydown", handleViewerKey, true);
