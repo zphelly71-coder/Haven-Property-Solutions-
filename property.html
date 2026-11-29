@@ -753,6 +753,31 @@ async function loadPropertyDetails() {
         (property.pricePeriod ? "/" + property.pricePeriod : "")
       : "Contact us for price";
     content.appendChild(price);
+    const quickWhatsAppButton = document.createElement("a");
+
+const quickWhatsAppMessage =
+  "Hello HALWEK Property Solutions, I am interested in " +
+  (property.title || "this property") +
+  ". Location: " +
+  (property.location || "Not specified") +
+  ". Please share more details.";
+
+quickWhatsAppButton.href =
+  "https://wa.me/254745963645?text=" +
+  encodeURIComponent(quickWhatsAppMessage);
+
+quickWhatsAppButton.target = "_blank";
+quickWhatsAppButton.rel = "noopener noreferrer";
+quickWhatsAppButton.className = "button";
+quickWhatsAppButton.textContent = "Enquire on WhatsApp";
+
+quickWhatsAppButton.style.background = "#25D366";
+quickWhatsAppButton.style.color = "#ffffff";
+quickWhatsAppButton.style.display = "block";
+quickWhatsAppButton.style.textAlign = "center";
+quickWhatsAppButton.style.margin = "18px 0";
+
+content.appendChild(quickWhatsAppButton);
 
     addDetail("Location", property.location);
     if (property.location && String(property.location).trim()) {
