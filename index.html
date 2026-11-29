@@ -1327,7 +1327,8 @@ fetch("https://haven-property-solutions-api.onrender.com/api/health")
     <div class="Halwek-filter-content">
 
       <label for="filter-purpose">I'm looking to</label>
-      <select id="filter-purpose">
+     <select id="filter-purpose"
+        onchange="updatePriceFilterLabels()">
         <option value="short-stay">Short Stay / Airbnb</option>
         <option value="rent">Rent a Property</option>
         <option value="sale">Buy a Property</option>
@@ -2145,6 +2146,7 @@ document.querySelectorAll(
 
     selectedPurpose = card.dataset.purpose;
     document.getElementById("filter-purpose").value = selectedPurpose;
+    updatePriceFilterLabels();
 
     // Clear previous search filters
     document.getElementById("search-bar").value = "";
