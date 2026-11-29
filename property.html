@@ -769,41 +769,44 @@ async function loadPropertyDetails() {
       });
 
       mainPhoto.addEventListener("click", () => {
-        const viewer = document.createElement("div");
-        viewer.style.cssText =
-          "position:fixed;inset:0;background:rgba(0,0,0,.94);" +
-          "display:flex;align-items:center;justify-content:center;" +
-          "padding:16px;z-index:99999;cursor:zoom-out";
+  const viewer = document.createElement("div");
 
-        const largePhoto = document.createElement("img");
-        largePhoto.src = mainPhoto.src;
-        largePhoto.alt = mainPhoto.alt;
-        largePhoto.style.cssText =
-          "max-width:100%;max-height:100%;object-fit:contain";
+  viewer.style.cssText =
+    "position:fixed;inset:0;background:rgba(0,0,0,.94);" +
+    "display:flex;align-items:center;justify-content:center;" +
+    "padding:16px;z-index:99999;cursor:zoom-out";
 
-       viewer.appendChild(largePhoto);
+  const largePhoto = document.createElement("img");
+  largePhoto.src = mainPhoto.src;
+  largePhoto.alt = mainPhoto.alt;
 
-function closeViewer() {
-  viewer.remove();
-  document.removeEventListener("keydown", handleViewerKey);
-}
+  largePhoto.style.cssText =
+    "max-width:100%;max-height:100%;object-fit:contain";
 
-function handleViewerKey(event) {
-  if (event.key === "Escape") {
-    closeViewer();
+  viewer.appendChild(largePhoto);
+
+  function closeViewer() {
+    viewer.remove();
+    document.removeEventListener("keydown", handleViewerKey);
   }
-}
 
-viewer.addEventListener("click", closeViewer);
-document.addEventListener("keydown", handleViewerKey);
-
-viewer.setAttribute("role", "dialog");
-viewer.setAttribute("aria-modal", "true");
-viewer.setAttribute("aria-label", "Enlarged property photo");
-
-document.body.appendChild(viewer);
-      content.append(mainPhoto, thumbnails);
+  function handleViewerKey(event) {
+    if (event.key === "Escape") {
+      closeViewer();
     }
+  }
+
+  viewer.addEventListener("click", closeViewer);
+  document.addEventListener("keydown", handleViewerKey);
+
+  viewer.setAttribute("role", "dialog");
+  viewer.setAttribute("aria-modal", "true");
+  viewer.setAttribute("aria-label", "Enlarged property photo");
+
+  document.body.appendChild(viewer);
+});
+
+content.append(mainPhoto, thumbnails);
 
     const price = document.createElement("p");
     price.className = "price";
