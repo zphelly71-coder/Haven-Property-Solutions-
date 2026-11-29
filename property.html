@@ -728,11 +728,6 @@ async function loadPropertyDetails() {
         "This property could not be found or is no longer available.";
       return;
     }
-const pageTitle =
-  (property.title || "Property Details") +
-  " | HALWEK Property Solutions";
-
-document.title = pageTitle;
 
 const metaDescription = document.querySelector(
   'meta[name="description"]'
@@ -754,8 +749,17 @@ if (metaDescription) {
     content.replaceChildren();
 
     const title = document.createElement("h1");
-    title.textContent = property.title || "Property details";
-    content.appendChild(title);
+title.textContent = property.title || "Property details";
+
+document.title =
+  title.textContent.trim() + " | HALWEK Property Solutions";
+
+const titleElement = document.querySelector("title");
+if (titleElement) {
+  titleElement.textContent = document.title;
+}
+
+content.appendChild(title);
 
     const images = Array.isArray(property.images)
       ? property.images.filter(url =>
