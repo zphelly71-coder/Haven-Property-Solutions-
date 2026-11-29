@@ -1633,13 +1633,33 @@ propertySortOrder = sortControl
   ? sortControl.value
   : propertySortOrder;
 
+
+
+function getPropertySortPrice(property) {
+  const purpose = String(property.listingPurpose || "")
+    .trim()
+    .toLowerCase();
+
+  const isShortStay = [
+    "short-stay",
+    "short stay",
+    "airbnb"
+  ].includes(purpose);
+
+  return Number(
+    isShortStay && property.nightlyRate != null
+      ? property.nightlyRate
+      : property.price || 0
+  );
+}
+
 properties.sort((a, b) => {
   if (propertySortOrder === "price-low") {
-    return Number(a.price || 0) - Number(b.price || 0);
+    return getPropertySortPrice(a) - getPropertySortPrice(b);
   }
 
   if (propertySortOrder === "price-high") {
-    return Number(b.price || 0) - Number(a.price || 0);
+    return getPropertySortPrice(b) - getPropertySortPrice(a);
   }
 
   const dateA = new Date(a.createdAt || 0).getTime();
