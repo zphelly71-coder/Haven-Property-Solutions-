@@ -807,21 +807,29 @@ content.appendChild(title);
 
   function closeViewer() {
   viewer.remove();
-  window.removeEventListener("keydown", handleViewerKey, true);
-  window.removeEventListener("keyup", handleViewerKey, true);
+ document.removeEventListener("keydown", handleViewerKey, true);
+document.removeEventListener("keyup", handleViewerKey, true);
+window.removeEventListener("keydown", handleViewerKey, true);
+window.removeEventListener("keyup", handleViewerKey, true);
 }
- function handleViewerKey(event) {
-  if (event.key === "Escape" || event.code === "Escape") {
+function handleViewerKey(event) {
+  if (
+    event.key === "Escape" ||
+    event.key === "Esc" ||
+    event.code === "Escape" ||
+    event.keyCode === 27
+  ) {
     event.preventDefault();
-    event.stopPropagation();
+    event.stopImmediatePropagation();
     closeViewer();
   }
 }
-
   viewer.addEventListener("click", closeViewer);
         viewer.addEventListener("keydown", handleViewerKey);
- window.addEventListener("keydown", handleViewerKey, true);
-        window.addEventListener("keyup", handleViewerKey, true);
+ document.addEventListener("keydown", handleViewerKey, true);
+document.addEventListener("keyup", handleViewerKey, true);
+window.addEventListener("keydown", handleViewerKey, true);
+window.addEventListener("keyup", handleViewerKey, true);
 
   viewer.setAttribute("role", "dialog");
   viewer.setAttribute("aria-modal", "true");
