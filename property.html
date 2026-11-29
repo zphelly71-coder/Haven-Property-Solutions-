@@ -787,17 +787,19 @@ async function loadPropertyDetails() {
 
   function closeViewer() {
     viewer.remove();
-    document.removeEventListener("keydown", handleViewerKey);
+   window.removeEventListener("keydown", handleViewerKey, true);
   }
 
-  function handleViewerKey(event) {
-    if (event.key === "Escape") {
-      closeViewer();
-    }
+ function handleViewerKey(event) {
+  if (event.key === "Escape" || event.code === "Escape") {
+    event.preventDefault();
+    event.stopPropagation();
+    closeViewer();
   }
+}
 
   viewer.addEventListener("click", closeViewer);
-  document.addEventListener("keydown", handleViewerKey);
+ window.addEventListener("keydown", handleViewerKey, true);
 
   viewer.setAttribute("role", "dialog");
   viewer.setAttribute("aria-modal", "true");
