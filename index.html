@@ -814,7 +814,23 @@ box-shadow: 0 8px 22px rgba(20, 43, 70, 0.08);
   transform: translateY(-5px);
   box-shadow: 0 15px 32px rgba(20, 43, 70, 0.15);
 }
+.property-photo-frame {
+  height: 240px;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
 
+.property-main-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.property:hover .property-main-photo {
+  transform: scale(1.05);
+}
 .property img {
   display: block;
   width: 100%;
@@ -1766,8 +1782,11 @@ gallery.style.gap = "8px";
     gallery.style.marginBottom = "12px";
 
     const photo = document.createElement("img");
+    const photoFrame = document.createElement("div");
+photoFrame.className = "property-photo-frame";
     photo.src = images[0];
     photo.alt = property.title || "Property photograph";
+    photo.className = "property-main-photo";
     photo.loading = "lazy";
     photo.style.width = "100%";
     photo.style.height = "240px";
@@ -1894,7 +1913,8 @@ thumbnails.style.padding = "4px 0";
 });
 
     controls.append(previous, counter, next);
-    gallery.append(photo, thumbnails, controls);
+   photoFrame.appendChild(photo);
+gallery.append(photoFrame, thumbnails, controls);
     card.appendChild(gallery);
 
     if (images.length <= 1) {
