@@ -1785,6 +1785,34 @@ description.textContent = property.description || "";
 
       card.append(title, location, price, description);
 card.appendChild(detailsButton);
+
+// WhatsApp enquiry button for this property
+const whatsappButton = document.createElement("a");
+
+const whatsappMessage =
+  "Hello HALWEK Property Solutions, I am interested in " +
+  (property.title || "a property") +
+  ". Location: " +
+  (property.location || "Not specified") +
+  ". Please share more details.";
+
+whatsappButton.href =
+  "https://wa.me/254745963645?text=" +
+  encodeURIComponent(whatsappMessage);
+
+whatsappButton.target = "_blank";
+whatsappButton.rel = "noopener noreferrer";
+whatsappButton.className = "button";
+whatsappButton.textContent = "Enquire on WhatsApp";
+
+whatsappButton.style.display = "inline-block";
+whatsappButton.style.margin = "10px 8px 0 0";
+whatsappButton.style.background = "#25D366";
+whatsappButton.style.color = "#ffffff";
+whatsappButton.style.border = "none";
+whatsappButton.style.textDecoration = "none";
+
+card.appendChild(whatsappButton);
       
       if (["short-stay", "airbnb"].includes(String(property.listingPurpose || "").toLowerCase())) {
         const stayDetails = document.createElement("p");
