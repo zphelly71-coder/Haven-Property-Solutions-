@@ -799,13 +799,16 @@ async function loadPropertyDetails() {
 }
 
   viewer.addEventListener("click", closeViewer);
+        viewer.addEventListener("keydown", handleViewerKey);
  window.addEventListener("keydown", handleViewerKey, true);
 
   viewer.setAttribute("role", "dialog");
   viewer.setAttribute("aria-modal", "true");
   viewer.setAttribute("aria-label", "Enlarged property photo");
 
-  document.body.appendChild(viewer);
+ viewer.tabIndex = -1;
+document.body.appendChild(viewer);
+viewer.focus();
 });
 
 content.append(mainPhoto, thumbnails);
