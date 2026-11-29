@@ -5157,6 +5157,92 @@ app.post("/api/contact", async (req, res) => {
   }
 });
 
+function escapeShareHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+app.get("/share/property/:id", async (req, res) => {
+  try {
+    if (!db) {
+      return res.status(503).send("Property service is temporarily unavailable.");
+    }
+
+    const id = String(req.params.id || "");
+
+    if (!ObjectId.isValid(id)) {
+      return res.status(404).send("Property not found.");
+    }
+
+    const property = await db.collection("properties").findOne({
+      _id: new ObjectId(id),
+      status: "published"
+    });
+
+    if (!property) {
+      return res.status(404).send("Property not found.");
+    }
+
+    const title = String(property.title || "Property listing");
+
+    const description = [
+      property.location,
+      property.listingPurpose,
+      property.description
+    ].filter(Boolean).join(" - ").slice(0, 200) ||
+      "View property details at HALWEK Property Solutions.";
+
+    const image = Array.isArray(property.images)
+      ? property.images.find(url =>
+          typeof url === "string" &&
+          /^https?:\/\//i.test(url.trim())
+        )
+      : null;
+
+    const shareUrl =
+      `${req.protocol}://${req.get("host")}${req.originalUrl}`;
+
+    const propertyUrl =
+      "https://zphelly71-coder.github.io/Haven-Property-Solutions-/property.html?id=" +
+      encodeURIComponent(String(property._id));
+
+    res.set("Cache-Control", "public, max-age=300");
+
+    res.type("html").send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeShareHtml(title)} | HALWEK Property Solutions</title>
+  <meta name="description" content="${escapeShareHtml(description)}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeShareHtml(title)} | HALWEK Property Solutions">
+  <meta property="og:description" content="${escapeShareHtml(description)}">
+  <meta property="og:url" content="${escapeShareHtml(shareUrl)}">
+  ${image ? `<meta property="og:image" content="${escapeShareHtml(image)}">` : ""}
+  <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">
+  <meta name="twitter:title" content="${escapeShareHtml(title)} | HALWEK Property Solutions">
+  <meta name="twitter:description" content="${escapeShareHtml(description)}">
+  ${image ? `<meta name="twitter:image" content="${escapeShareHtml(image)}">` : ""}
+  <meta http-equiv="refresh" content="0;url=${escapeShareHtml(propertyUrl)}">
+</head>
+<body>
+  <p>Opening property details…</p>
+  <p><a href="${escapeShareHtml(propertyUrl)}">View ${escapeShareHtml(title)} on HALWEK Property Solutions</a></p>
+  <script>window.location.replace(${JSON.stringify(propertyUrl)});</script>
+</body>
+</html>`);
+  } catch (error) {
+    console.error("Property share preview failed:", error.message);
+    res.status(500).send("Unable to load this property.");
+  }
+});
+
 app.get("/api/properties", async (req, res) => {
   try {
     if (!db) {
