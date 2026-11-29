@@ -895,21 +895,43 @@ form button {
   overflow-wrap: anywhere;
 }
 .property > a.button {
-    margin-top: auto;
-  display: inline-block;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
   background: #142b46;
   color: #ffffff;
   border: 2px solid #c5a15b;
-  border-radius: 8px;
-  padding: 11px 18px;
+  border-radius: 9px;
+  padding: 13px 16px;
+  margin: 10px 0 0 !important;
   font-weight: 800;
   text-align: center;
-  transition: background 0.2s ease;
+  text-decoration: none;
+  line-height: 1.4;
+  transition: background 0.2s ease, color 0.2s ease,
+              transform 0.2s ease;
+}
+
+/* Keep the details button anchored near the bottom of each card */
+.property > a.button:first-of-type {
+  margin-top: auto !important;
+}
+
+/* Consistent spacing between Details and WhatsApp */
+.property > a.button + a.button {
+  margin-top: 10px !important;
 }
 
 .property > a.button:hover {
   background: #c5a15b;
   color: #142b46;
+  transform: translateY(-1px);
+}
+
+/* WhatsApp keeps its green identity on hover */
+.property > a.button[href*="wa.me"]:hover {
+  background: #1da851;
+  color: #ffffff;
 }
 
     
