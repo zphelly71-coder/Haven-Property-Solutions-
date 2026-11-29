@@ -954,7 +954,10 @@ if (
       );
     contact.target = "_blank";
     contact.rel = "noopener noreferrer";
-    contact.className = "button gold";
+   contact.className = "button";
+contact.style.background = "#25D366";
+contact.style.color = "#ffffff";
+contact.style.border = "none";
     contact.textContent = "Enquire on WhatsApp";
     content.appendChild(contact);
     const shareButton = document.createElement("button");
@@ -993,7 +996,10 @@ shareButton.addEventListener("click", async () => {
 content.appendChild(shareButton);
 
 const whatsappShare = document.createElement("a");
-whatsappShare.className = "button gold";
+whatsappShare.className = "button";
+whatsappShare.style.background = "#25D366";
+whatsappShare.style.color = "#ffffff";
+whatsappShare.style.border = "none";
 whatsappShare.textContent = "Share on WhatsApp";
 whatsappShare.href =
   "https://wa.me/?text=" +
