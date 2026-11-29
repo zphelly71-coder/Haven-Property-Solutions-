@@ -1140,21 +1140,73 @@ a.option-card:hover {
     font-size: 15px;
   }
 }
-   /* Featured properties: compact responsive grid */
+   /* Featured properties: three compact property cards */
 #featured-properties-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+  width: 100%;
+  margin: 24px 0;
   align-items: stretch;
 }
 
-@media (max-width: 900px) {
+#featured-properties-list .featured-property-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #d8c49a;
+  border-bottom: 4px solid #c5a15b;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(20, 43, 70, 0.08);
+}
+
+#featured-properties-list .featured-property-photo {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  display: block;
+}
+
+#featured-properties-list .featured-property-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+#featured-properties-list .featured-property-info h3 {
+  margin: 0;
+  color: #142b46;
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+#featured-properties-list .featured-property-location {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+#featured-properties-list .featured-property-price {
+  align-self: flex-start;
+  margin: 0;
+  padding: 8px 12px;
+  background: #142b46;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+@media (max-width: 800px) {
   #featured-properties-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 540px) {
   #featured-properties-list {
     grid-template-columns: 1fr;
   }
@@ -1922,17 +1974,37 @@ window.loadFeaturedProperties = async function () {
 
     const data = await response.json();
 
-    const featured = (Array.isArray(data.properties)
+    const published = (Array.isArray(data.properties)
       ? data.properties
       : []
-    )
-      .filter(property =>
-        String(property.status || "").trim().toLowerCase() === "published"
-      )
-      .sort((a, b) =>
-        new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
-      )
-      .slice(0, 3);
+    ).filter(property =>
+      String(property.status || "").trim().toLowerCase() === "published"
+    );
+
+    // Create a daily selection that stays the same throughout the day
+    const today = new Date().toISOString().slice(0, 10);
+
+    function dailyHash(value) {
+      let hash = 2166136261;
+
+      for (let i = 0; i < value.length; i++) {
+        hash ^= value.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      return hash >>> 0;
+    }
+
+    const featured = published
+      .map(property => ({
+        property,
+        randomOrder: dailyHash(
+          today + "|" + String(property._id || property.id || property.title)
+        )
+      }))
+      .sort((a, b) => a.randomOrder - b.randomOrder)
+      .slice(0, 3)
+      .map(item => item.property);
 
     list.replaceChildren();
 
@@ -1943,12 +2015,7 @@ window.loadFeaturedProperties = async function () {
 
     featured.forEach(property => {
       const card = document.createElement("div");
-      card.className = "property";
-
-      const badge = document.createElement("p");
-      badge.className = "property-status-badge";
-      badge.textContent = "FEATURED";
-      card.appendChild(badge);
+      card.className = "featured-property-card";
 
       const images = Array.isArray(property.images)
         ? property.images.filter(
@@ -1958,6 +2025,7 @@ window.loadFeaturedProperties = async function () {
 
       if (images.length > 0) {
         const photo = document.createElement("img");
+        photo.className = "featured-property-photo";
         photo.src = images[0];
         photo.alt = property.title || "Featured property";
         photo.loading = "lazy";
@@ -1969,13 +2037,15 @@ window.loadFeaturedProperties = async function () {
         card.appendChild(photo);
       }
 
+      const info = document.createElement("div");
+      info.className = "featured-property-info";
+
       const title = document.createElement("h3");
       title.textContent = property.title || "Property listing";
 
       const location = document.createElement("p");
-      location.className = "property-location";
-      location.textContent =
-        "Location: " + (property.location || "Not specified");
+      location.className = "featured-property-location";
+      location.textContent = property.location || "Location not specified";
 
       const isShortStay = [
         "short-stay",
@@ -1990,73 +2060,31 @@ window.loadFeaturedProperties = async function () {
         : property.price;
 
       const price = document.createElement("p");
-      price.className = "property-price";
+      price.className = "featured-property-price";
       price.textContent =
         amount != null
-          ? "Price: KSh " +
+          ? "KSh " +
             Number(amount).toLocaleString("en-KE") +
             (isShortStay
               ? " / night"
               : property.pricePeriod
-                ? "/" + property.pricePeriod
+                ? " / " + property.pricePeriod
                 : "")
-          : "Price: Contact us";
+          : "Contact for price";
 
-      const detailsButton = document.createElement("a");
-      detailsButton.className = "button";
-      detailsButton.href =
-        "./property.html?id=" +
-        encodeURIComponent(
-          String(property._id || property.id || "")
-        );
-      detailsButton.textContent = "View Property";
-
-      card.append(title, location, price, detailsButton);
+      info.append(title, location, price);
+      card.appendChild(info);
       list.appendChild(card);
     });
 
-    status.textContent = "Explore our featured property selection";
+    status.textContent = "A daily selection of featured properties";
   } catch (error) {
     status.textContent =
       "Featured properties are temporarily unavailable.";
   }
 };
+
 window.loadFeaturedProperties();
-document.querySelectorAll('.site-links a[data-purpose="short-stay"]')
-  .forEach(link => {
-    link.addEventListener("click", () => {
-      selectedPurpose = "short-stay";
-      document.getElementById("filter-purpose").value = "short-stay";
-      loadProperties();
-    });
-  });
-
-document.querySelectorAll('.site-links a[data-purpose="all"]')
-  .forEach(link => {
-    link.addEventListener("click", () => {
-      selectedPurpose = "all";
-      document.getElementById("filter-purpose").value = "all";
-      loadProperties();
-    });
-  });
-
-document.querySelectorAll('.site-links a[data-purpose="rent"]')
-  .forEach(link => {
-    link.addEventListener("click", () => {
-      selectedPurpose = "rent";
-      document.getElementById("filter-purpose").value = "rent";
-      loadProperties();
-    });
-  });
-
-document.querySelectorAll('.site-links a[data-purpose="sale"]')
-  .forEach(link => {
-    link.addEventListener("click", () => {
-      selectedPurpose = "sale";
-      document.getElementById("filter-purpose").value = "sale";
-      loadProperties();
-    });
-  });
   
 // Connect HALWEK property service cards to property search
 document.querySelectorAll(
