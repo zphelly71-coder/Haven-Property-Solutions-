@@ -2227,6 +2227,29 @@ if (purposeFilter) {
     loadProperties();
   });
 }
+ document.querySelectorAll(".option-card[data-purpose]")
+  .forEach(card => {
+    card.addEventListener("click", event => {
+      event.preventDefault();
+
+      const purpose = card.dataset.purpose;
+      const purposeFilter =
+        document.getElementById("filter-purpose");
+
+      if (purposeFilter) {
+        purposeFilter.value = purpose;
+      }
+
+      selectedPurpose = purpose;
+      loadProperties();
+
+      document.getElementById("properties-list")
+        ?.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+    });
+  }); 
 document.getElementById("clear-advanced-filters")
   .addEventListener("click", () => {
     document.getElementById("search-bar").value = "";
