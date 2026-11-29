@@ -594,6 +594,7 @@ header p {
   line-height: 1.9;
   white-space: pre-line;
 } 
+  }
   /* Consistent green WhatsApp action buttons */
 .button.whatsapp-action {
   background-color: #25D366 !important;
@@ -604,6 +605,15 @@ header p {
 .button.whatsapp-action:hover {
   background-color: #128C7E !important;
   color: #ffffff !important;
+}
+    /* Mobile property action buttons */
+@media (max-width: 600px) {
+  #property-content > .button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 10px 0;
+  }
 }
   </style>
 </head>
