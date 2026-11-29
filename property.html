@@ -781,25 +781,27 @@ async function loadPropertyDetails() {
         largePhoto.style.cssText =
           "max-width:100%;max-height:100%;object-fit:contain";
 
-        viewer.appendChild(largePhoto);
-       viewer.setAttribute("role", "dialog");
+       viewer.appendChild(largePhoto);
+
+function closeViewer() {
+  viewer.remove();
+  document.removeEventListener("keydown", handleViewerKey);
+}
+
+function handleViewerKey(event) {
+  if (event.key === "Escape") {
+    closeViewer();
+  }
+}
+
+viewer.addEventListener("click", closeViewer);
+document.addEventListener("keydown", handleViewerKey);
+
+viewer.setAttribute("role", "dialog");
 viewer.setAttribute("aria-modal", "true");
 viewer.setAttribute("aria-label", "Enlarged property photo");
-viewer.tabIndex = 0;
-
-viewer.addEventListener("click", () => viewer.remove());
-
-viewer.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    viewer.remove();
-  }
-});
 
 document.body.appendChild(viewer);
-viewer.focus();
-        document.body.appendChild(viewer);
-      });
-
       content.append(mainPhoto, thumbnails);
     }
 
