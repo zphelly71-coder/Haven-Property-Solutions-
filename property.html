@@ -1055,7 +1055,12 @@ contact.style.color = "#ffffff";
 contact.style.border = "none";
     contact.textContent = "Enquire on WhatsApp";
     content.appendChild(contact);
-    const shareButton = document.createElement("button");
+   
+const shareUrl =
+  "https://haven-property-solutions-api.onrender.com/share/property/" +
+  encodeURIComponent(String(property._id || property.id));
+
+const shareButton = document.createElement("button");
 shareButton.type = "button";
 shareButton.className = "button";
 shareButton.textContent = "Share Property";
@@ -1070,20 +1075,14 @@ shareButton.addEventListener("click", async () => {
       await navigator.share({
         title: property.title || "HALWEK Property Solutions",
         text: shareText,
-        url: window.location.href
+        url: shareUrl
       });
     } else {
-      window.prompt(
-        "Copy this property link to share:",
-        window.location.href
-      );
+      window.prompt("Copy this property link to share:", shareUrl);
     }
   } catch (error) {
     if (error.name !== "AbortError") {
-      window.prompt(
-        "Copy this property link to share:",
-        window.location.href
-      );
+      window.prompt("Copy this property link to share:", shareUrl);
     }
   }
 });
@@ -1101,7 +1100,7 @@ whatsappShare.href =
   encodeURIComponent(
     "Check out " + (property.title || "this property") +
     " in " + (property.location || "our listings") + ": " +
-    window.location.href
+    shareUrl
   );
 whatsappShare.target = "_blank";
 whatsappShare.rel = "noopener noreferrer";
