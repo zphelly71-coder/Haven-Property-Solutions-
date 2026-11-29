@@ -1140,6 +1140,25 @@ a.option-card:hover {
     font-size: 15px;
   }
 }
+   /* Featured properties: compact responsive grid */
+#featured-properties-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  #featured-properties-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #featured-properties-list {
+    grid-template-columns: 1fr;
+  }
+}
   </style>
 </head>
 <body>
