@@ -1140,6 +1140,13 @@ a.option-card:hover {
     font-size: 15px;
   }
 }
+   /* Make Featured Properties span the full parent grid */
+#featured-properties {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
    /* Featured properties: three compact property cards */
 #featured-properties-list {
   display: grid;
