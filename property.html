@@ -594,6 +594,17 @@ header p {
   line-height: 1.9;
   white-space: pre-line;
 } 
+  /* Consistent green WhatsApp action buttons */
+.button.whatsapp-action {
+  background-color: #25D366 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.button.whatsapp-action:hover {
+  background-color: #128C7E !important;
+  color: #ffffff !important;
+}
   </style>
 </head>
 
@@ -954,7 +965,7 @@ if (
       );
     contact.target = "_blank";
     contact.rel = "noopener noreferrer";
-   contact.className = "button";
+  contact.className = "button whatsapp-action";
 contact.style.background = "#25D366";
 contact.style.color = "#ffffff";
 contact.style.border = "none";
@@ -996,7 +1007,7 @@ shareButton.addEventListener("click", async () => {
 content.appendChild(shareButton);
 
 const whatsappShare = document.createElement("a");
-whatsappShare.className = "button";
+whatsappShare.className = "button whatsapp-action";
 whatsappShare.style.background = "#25D366";
 whatsappShare.style.color = "#ffffff";
 whatsappShare.style.border = "none";
