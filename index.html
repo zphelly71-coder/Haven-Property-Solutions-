@@ -1439,6 +1439,108 @@ a.option-card:hover {
     font-size: 24px;
   }
 }
+   
+/* WHY CHOOSE HALWEK SECTION */
+.why-halwek-section {
+  padding: 80px 20px;
+  background: #f7f9fc;
+}
+
+.why-halwek-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.why-halwek-heading {
+  max-width: 700px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.why-halwek-subtitle {
+  display: block;
+  margin-bottom: 12px;
+  color: #b08d57;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.why-halwek-heading h2 {
+  margin: 0 0 18px;
+  color: #172b4d;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.why-halwek-intro {
+  margin: 0;
+  color: #667085;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.why-halwek-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.why-halwek-card {
+  padding: 30px 24px;
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 12px;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.why-halwek-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(23, 43, 77, 0.08);
+}
+
+.why-halwek-card h3 {
+  margin: 0 0 14px;
+  color: #172b4d;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.why-halwek-card p {
+  margin: 0;
+  color: #667085;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* TABLET */
+@media (max-width: 992px) {
+  .why-halwek-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .why-halwek-section {
+    padding: 55px 18px;
+  }
+
+  .why-halwek-heading h2 {
+    font-size: 29px;
+  }
+
+  .why-halwek-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .why-halwek-card {
+    padding: 25px 22px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -2591,7 +2693,66 @@ if (sortControl) {
 }
 loadProperties();
 </script>
-  <section class="faq-section" id="faq">
+     
+
+<section class="why-halwek-section" id="why-halwek">
+  <div class="why-halwek-container">
+
+    <div class="why-halwek-heading">
+      <span class="why-halwek-subtitle">
+        YOUR TRUSTED PROPERTY PARTNER
+      </span>
+
+      <h2>Why Choose HALWEK?</h2>
+
+      <p class="why-halwek-intro">
+        At HALWEK Property Solutions, we make property
+        ownership, management and investment simpler,
+        more convenient and more rewarding.
+      </p>
+    </div>
+
+    <div class="why-halwek-grid">
+
+      <div class="why-halwek-card">
+        <h3>Reliable Service</h3>
+        <p>
+          We are committed to providing dependable
+          property solutions and professional support
+          throughout your property journey.
+        </p>
+      </div>
+
+      <div class="why-halwek-card">
+        <h3>Quality Properties</h3>
+        <p>
+          Discover properties suitable for your
+          residential, commercial and investment needs.
+        </p>
+      </div>
+
+      <div class="why-halwek-card">
+        <h3>Customer Focus</h3>
+        <p>
+          Your needs come first. We strive to make
+          every property experience smooth,
+          transparent and convenient.
+        </p>
+      </div>
+
+      <div class="why-halwek-card">
+        <h3>Professional Management</h3>
+        <p>
+          We help property owners and tenants enjoy
+          organised, efficient and hassle-free
+          property management.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
   <h2>Frequently Asked Questions</h2>
   <p class="faq-intro">
     Find answers to common questions about our property services.
