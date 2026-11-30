@@ -1998,6 +1998,37 @@ function HalwekSaveFavorites(favorites) {
     return false;
   }
 }
+  const HALWEK_RECENTLY_VIEWED_KEY =
+  "HalwekRecentlyViewedPropertyIds";
+
+function HalwekGetRecentlyViewed() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(HALWEK_RECENTLY_VIEWED_KEY) || "[]"
+    );
+
+    return Array.isArray(saved) ? saved.map(String) : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function HalwekSaveRecentlyViewed(property) {
+  try {
+    const propertyId = HalwekPropertyKey(property);
+    const recentlyViewed = HalwekGetRecentlyViewed()
+      .filter(id => id !== propertyId);
+
+    recentlyViewed.unshift(propertyId);
+
+    localStorage.setItem(
+      HALWEK_RECENTLY_VIEWED_KEY,
+      JSON.stringify(recentlyViewed.slice(0, 6))
+    );
+  } catch (error) {
+    console.warn("Could not save recently viewed property.", error);
+  }
+}
 async function loadProperties() {
   const status = document.getElementById("properties-status");
   const list = document.getElementById("properties-list");
