@@ -1,0 +1,9 @@
+
+User-agent: *
+Allow: /
+
+Disallow: /admin.html
+Disallow: /tenant.html
+Disallow: /landlord.html
+
+Sitemap: https://zphelly71-coder.github.io/Haven-Property-Solutions-/sitemap.xml
