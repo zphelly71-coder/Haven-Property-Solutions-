@@ -2096,25 +2096,79 @@ if (recentlyViewedSection && recentlyViewedList) {
     recentlyViewedSection.style.display = "block";
 
     recentlyViewedProperties.forEach(property => {
-      const card = document.createElement("div");
-      card.className = "property";
+     const card = document.createElement("div");
+card.className = "property";
 
-      const title = document.createElement("h3");
-      title.textContent = property.title || "Property listing";
+// Property photo
+if (Array.isArray(property.images) && property.images.length > 0) {
+  const imageUrl = property.images.find(
+    url => typeof url === "string" && url.trim()
+  );
 
-      const location = document.createElement("p");
-      location.textContent =
-        "Location: " + (property.location || "Not specified");
+  if (imageUrl) {
+    const image = document.createElement("img");
+    image.src = imageUrl;
+    image.alt = property.title || "Property photograph";
+    image.loading = "lazy";
+    image.style.width = "100%";
+    image.style.height = "180px";
+    image.style.objectFit = "cover";
+    image.style.borderRadius = "10px";
+    image.style.marginBottom = "10px";
+    image.onerror = () => image.remove();
 
-      const link = document.createElement("a");
-      link.className = "button";
-      link.href =
-        "./property.html?id=" +
-        encodeURIComponent(String(property._id || property.id || ""));
-      link.textContent = "View Property Details";
+    card.appendChild(image);
+  }
+}
 
-      card.append(title, location, link);
-      recentlyViewedList.appendChild(card);
+// Property title
+const title = document.createElement("h3");
+title.textContent = property.title || "Property listing";
+
+// Property type
+const type = document.createElement("p");
+type.textContent =
+  "Type: " +
+  (property.propertyType || property.listingPurpose || "Property")
+    .toString()
+    .replace(/-/g, " ");
+
+// Property location
+const location = document.createElement("p");
+location.textContent =
+  "Location: " + (property.location || "Not specified");
+
+// Property price
+const price = document.createElement("p");
+const purpose = String(property.listingPurpose || "").toLowerCase();
+
+if (
+  ["short-stay", "short stay", "airbnb"].includes(purpose) &&
+  property.nightlyRate != null
+) {
+  price.textContent =
+    "Nightly rate: KSh " +
+    Number(property.nightlyRate).toLocaleString("en-KE") +
+    " / night";
+} else if (property.price != null) {
+  price.textContent =
+    "Price: KSh " +
+    Number(property.price).toLocaleString("en-KE") +
+    (property.pricePeriod ? "/" + property.pricePeriod : "");
+} else {
+  price.textContent = "Price: Contact us";
+}
+
+// Details link
+const link = document.createElement("a");
+link.className = "button";
+link.href =
+  "./property.html?id=" +
+  encodeURIComponent(String(property._id || property.id || ""));
+link.textContent = "View Property Details";
+
+card.append(title, type, location, price, link);
+recentlyViewedList.appendChild(card);
     });
   } else {
     recentlyViewedSection.style.display = "none";
