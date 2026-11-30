@@ -1956,6 +1956,13 @@ fetch("https://haven-property-solutions-api.onrender.com/api/health")
  <section id="recently-viewed-section" style="display: none; margin: 24px 0;">
   <h2>Recently Viewed</h2>
   <p>Quickly return to properties you viewed recently.</p>
+   <button
+  id="clear-recently-viewed-button"
+  type="button"
+  class="button"
+>
+  Clear Recently Viewed
+</button>
   <div class="properties" id="recently-viewed-list"></div>
 </section>     
 <div class="properties" id="properties-list"></div>
@@ -2029,6 +2036,25 @@ function HalwekSaveRecentlyViewed(property) {
     console.warn("Could not save recently viewed property.", error);
   }
 }
+ const clearRecentlyViewedButton = document.getElementById(
+  "clear-recently-viewed-button"
+);
+
+if (clearRecentlyViewedButton) {
+  clearRecentlyViewedButton.addEventListener("click", () => {
+    localStorage.removeItem(HALWEK_RECENTLY_VIEWED_KEY);
+
+    const section = document.getElementById(
+      "recently-viewed-section"
+    );
+    const list = document.getElementById(
+      "recently-viewed-list"
+    );
+
+    if (list) list.replaceChildren();
+    if (section) section.style.display = "none";
+  });
+} 
 async function loadProperties() {
   const status = document.getElementById("properties-status");
   const list = document.getElementById("properties-list");
