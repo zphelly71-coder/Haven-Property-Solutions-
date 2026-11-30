@@ -804,7 +804,9 @@ border-bottom: 3px solid #c5a15b;
 border-radius: 16px;
 box-shadow: 0 8px 22px rgba(20, 43, 70, 0.08);
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+ transition: transform 0.25s ease,
+            box-shadow 0.25s ease,
+            border-color 0.25s ease;
 }
 .property > .property-status-badge {
   display: inline-block;
@@ -821,6 +823,7 @@ box-shadow: 0 8px 22px rgba(20, 43, 70, 0.08);
 }
 .property:hover {
   transform: translateY(-5px);
+  border-color: #c5a15b;
   box-shadow: 0 15px 32px rgba(20, 43, 70, 0.15);
 }
 .property-photo-frame {
