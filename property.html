@@ -722,7 +722,30 @@ async function loadPropertyDetails() {
         "This property could not be found or is no longer available.";
       return;
     }
+// Save this property to the Recently Viewed list
+try {
+  const recentlyViewedKey = "HalwekRecentlyViewedPropertyIds";
+  const viewedPropertyId = String(property._id || property.id || "");
 
+  if (viewedPropertyId) {
+    const saved = JSON.parse(
+      localStorage.getItem(recentlyViewedKey) || "[]"
+    );
+
+    const recentlyViewed = Array.isArray(saved)
+      ? saved.map(String).filter(id => id !== viewedPropertyId)
+      : [];
+
+    recentlyViewed.unshift(viewedPropertyId);
+
+    localStorage.setItem(
+      recentlyViewedKey,
+      JSON.stringify(recentlyViewed.slice(0, 6))
+    );
+  }
+} catch (error) {
+  console.warn("Could not save recently viewed property.", error);
+}
 const metaDescription = document.querySelector(
   'meta[name="description"]'
 );
