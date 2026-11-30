@@ -1254,6 +1254,21 @@ a.option-card:hover {
     grid-template-columns: 1fr;
   }
 }
+   @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .property:hover,
+  .property:hover .property-main-photo,
+  .site-links a:hover {
+    transform: none !important;
+  }
+}
   </style>
 </head>
 <body>
