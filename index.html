@@ -766,9 +766,18 @@ form button {
 }
  
 
-    .button:hover {
-      background-color: #2980b9;
-    }
+   .button {
+  transition: background-color 0.25s ease,
+              transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.button:hover {
+  background-color: #142b46;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(20, 43, 70, 0.2);
+}
 
    
 /* HALWEK premium property catalogue */
