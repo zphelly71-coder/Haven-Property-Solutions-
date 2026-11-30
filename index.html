@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <title>HALWEK Property Solutions</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1310,14 +1310,21 @@ a.option-card:hover {
 
   <nav class="site-nav">
     <div class="site-links">
-      <a href="#home" data-purpose="all">Home</a>
-      <a href="#properties-list" data-purpose="rent">Rent</a>
-      <a href="#properties-list" data-purpose="sale">Buy</a>
-      <a href="#properties-list" data-purpose="short-stay">Short Stay / Airbnb</a>
-      <a href="#properties-list" data-purpose="all">Search Properties</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#home" data-purpose="all" data-i18n="home">Home</a>
+<a href="#properties-list" data-purpose="rent" data-i18n="rent">Rent</a>
+<a href="#properties-list" data-purpose="sale" data-i18n="buy">Buy</a>
+<a href="#properties-list" data-purpose="short-stay" data-i18n="shortStay">Short Stay / Airbnb</a>
+<a href="#properties-list" data-purpose="all" data-i18n="searchProperties">Search Properties</a>
+<a href="#about" data-i18n="about">About</a>
+<a href="#contact" data-i18n="contact">Contact</a>
     </div>
+    <label class="language-selector">
+  <span>Language</span>
+  <select id="language-select" aria-label="Choose website language">
+    <option value="en">English</option>
+    <option value="sw">Kiswahili</option>
+  </select>
+</label>
   </nav>
 
 </header>
@@ -2549,5 +2556,48 @@ document.getElementById("contact-form")
   document.getElementById("Halwek-current-year").textContent =
     new Date().getFullYear();
 </script>
+
+<script>
+const translations = {
+  en: {
+    home: "Home",
+    rent: "Rent",
+    buy: "Buy",
+    shortStay: "Short Stay / Airbnb",
+    searchProperties: "Search Properties",
+    about: "About",
+    contact: "Contact"
+  },
+  sw: {
+    home: "Nyumbani",
+    rent: "Pangisha",
+    buy: "Nunua",
+    shortStay: "Makazi ya Muda Mfupi / Airbnb",
+    searchProperties: "Tafuta Nyumba",
+    about: "Kuhusu Sisi",
+    contact: "Wasiliana Nasi"
+  }
+};
+
+const languageSelect = document.getElementById("language-select");
+
+if (languageSelect) {
+  languageSelect.addEventListener("change", function () {
+    const language = this.value;
+    const words = translations[language];
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-i18n]").forEach(function (element) {
+      const key = element.getAttribute("data-i18n");
+
+      if (words[key]) {
+        element.textContent = words[key];
+      }
+    });
+  });
+}
+</script>
+  
 </body>
 </html>
