@@ -2044,6 +2044,56 @@ async function loadProperties() {
    const allProperties = Array.isArray(data.properties)
   ? data.properties
   : [];
+    // Display recently viewed properties
+const recentlyViewedSection = document.getElementById(
+  "recently-viewed-section"
+);
+const recentlyViewedList = document.getElementById(
+  "recently-viewed-list"
+);
+
+if (recentlyViewedSection && recentlyViewedList) {
+  const recentlyViewedIds = HalwekGetRecentlyViewed();
+
+  const recentlyViewedProperties = recentlyViewedIds
+    .map(id =>
+      allProperties.find(property =>
+        HalwekPropertyKey(property) === id &&
+        String(property.status || "").toLowerCase() === "published"
+      )
+    )
+    .filter(Boolean);
+
+  recentlyViewedList.replaceChildren();
+
+  if (recentlyViewedProperties.length > 0) {
+    recentlyViewedSection.style.display = "block";
+
+    recentlyViewedProperties.forEach(property => {
+      const card = document.createElement("div");
+      card.className = "property";
+
+      const title = document.createElement("h3");
+      title.textContent = property.title || "Property listing";
+
+      const location = document.createElement("p");
+      location.textContent =
+        "Location: " + (property.location || "Not specified");
+
+      const link = document.createElement("a");
+      link.className = "button";
+      link.href =
+        "./property.html?id=" +
+        encodeURIComponent(String(property._id || property.id || ""));
+      link.textContent = "View Property Details";
+
+      card.append(title, location, link);
+      recentlyViewedList.appendChild(card);
+    });
+  } else {
+    recentlyViewedSection.style.display = "none";
+  }
+}
 const filterLocation = (
   document.getElementById("Halwek-location-filter")?.value ||
   document.getElementById("filter-location")?.value ||
