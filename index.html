@@ -1549,6 +1549,105 @@ a.option-card:hover {
   }
 }
 
+/* HALWEK Property Insights section */
+#property-insights {
+  padding: 40px 30px;
+  margin: 45px 0;
+  background: linear-gradient(145deg, #ffffff, #f8f6f1);
+  border: 1px solid #dfcfad;
+  border-top: 5px solid #c5a15b;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(20, 43, 70, 0.08);
+}
+
+#property-insights > h2 {
+  color: #142b46;
+  font-size: 28px;
+  font-weight: 800;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #c5a15b;
+}
+
+#property-insights > p {
+  color: #64748b;
+  line-height: 1.8;
+  margin: 16px 0 25px;
+}
+
+#property-insights .halwek-insight-card {
+  margin: 18px 0;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #dfcfad;
+  border-left: 4px solid #c5a15b;
+  border-radius: 12px;
+  box-shadow: 0 5px 16px rgba(20, 43, 70, 0.05);
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+#property-insights .halwek-insight-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(20, 43, 70, 0.10);
+}
+
+#property-insights .halwek-insight-card h3 {
+  margin: 0 0 12px;
+  color: #142b46;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+#property-insights .halwek-insight-card p {
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+#property-insights .halwek-insight-card details {
+  margin-top: 18px;
+  border-top: 1px solid #eadfc9;
+  padding-top: 14px;
+}
+
+#property-insights .halwek-insight-card summary {
+  color: #203f60;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+#property-insights .halwek-insight-card summary:hover {
+  color: #a17b3d;
+}
+
+#property-insights .halwek-insight-card details[open] summary {
+  margin-bottom: 12px;
+}
+
+#property-insights .halwek-insight-card details p {
+  margin: 10px 0;
+}
+
+@media (max-width: 600px) {
+  #property-insights {
+    padding: 22px 16px;
+    margin: 28px 0;
+  }
+
+  #property-insights > h2 {
+    font-size: 23px;
+  }
+
+  #property-insights .halwek-insight-card {
+    padding: 18px;
+  }
+
+  #property-insights .halwek-insight-card h3 {
+    font-size: 18px;
+  }
+}
+
   </style>
 </head>
 <body>
