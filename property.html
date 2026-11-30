@@ -659,6 +659,17 @@ header p {
     <div id="property-content" class="message">
       Loading property details...
     </div>
+    <section
+  id="recommended-properties-section"
+  style="display: none; margin: 32px 0;"
+>
+  <h2>You May Also Like</h2>
+  <p>Explore other properties that may interest you.</p>
+  <div
+    id="recommended-properties-list"
+    class="properties"
+  ></div>
+</section>
   </main>
 
   <footer>
@@ -1075,7 +1086,108 @@ if (
 }
     }
 
+// Show similar published properties
+const recommendationsSection = document.getElementById(
+  "recommended-properties-section"
+);
+const recommendationsList = document.getElementById(
+  "recommended-properties-list"
+);
 
+if (recommendationsSection && recommendationsList) {
+  const currentId = String(property._id || property.id || "");
+  const currentType = String(property.propertyType || "").toLowerCase();
+  const currentPurpose = String(property.listingPurpose || "").toLowerCase();
+
+  const recommendations = properties
+    .filter(item =>
+      String(item._id || item.id || "") !== currentId &&
+      String(item.status || "").toLowerCase() === "published"
+    )
+    .map(item => {
+      const itemType = String(item.propertyType || "").toLowerCase();
+      const itemPurpose = String(item.listingPurpose || "").toLowerCase();
+
+      let score = 0;
+      if (currentType && itemType === currentType) score += 2;
+      if (currentPurpose && itemPurpose === currentPurpose) score += 1;
+
+      return { item, score };
+    })
+    .filter(result => result.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map(result => result.item);
+
+  recommendationsList.replaceChildren();
+
+  if (recommendations.length > 0) {
+    recommendationsSection.style.display = "block";
+
+    recommendations.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "property";
+
+      const imageUrl = Array.isArray(item.images)
+        ? item.images.find(
+            url => typeof url === "string" && url.trim()
+          )
+        : "";
+
+      if (imageUrl) {
+        const image = document.createElement("img");
+        image.src = imageUrl;
+        image.alt = item.title || "Property photograph";
+        image.loading = "lazy";
+        image.style.width = "100%";
+        image.style.height = "170px";
+        image.style.objectFit = "cover";
+        image.style.borderRadius = "10px";
+        image.onerror = () => image.remove();
+        card.appendChild(image);
+      }
+
+      const title = document.createElement("h3");
+      title.textContent = item.title || "Property listing";
+
+      const location = document.createElement("p");
+      location.textContent =
+        "Location: " + (item.location || "Not specified");
+
+      const price = document.createElement("p");
+      const itemPurpose = String(item.listingPurpose || "").toLowerCase();
+
+      if (
+        ["short-stay", "short stay", "airbnb"].includes(itemPurpose) &&
+        item.nightlyRate != null
+      ) {
+        price.textContent =
+          "Nightly rate: KSh " +
+          Number(item.nightlyRate).toLocaleString("en-KE") +
+          " / night";
+      } else if (item.price != null) {
+        price.textContent =
+          "Price: KSh " +
+          Number(item.price).toLocaleString("en-KE") +
+          (item.pricePeriod ? "/" + item.pricePeriod : "");
+      } else {
+        price.textContent = "Price: Contact us";
+      }
+
+      const link = document.createElement("a");
+      link.className = "button";
+      link.href =
+        "./property.html?id=" +
+        encodeURIComponent(String(item._id || item.id || ""));
+      link.textContent = "View Property";
+
+      card.append(title, location, price, link);
+      recommendationsList.appendChild(card);
+    });
+  } else {
+    recommendationsSection.style.display = "none";
+  }
+}
     const backLink = document.createElement("a");
     backLink.href = "./";
     backLink.className = "button";
