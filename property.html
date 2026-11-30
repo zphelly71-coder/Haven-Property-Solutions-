@@ -1114,7 +1114,7 @@ if (recommendationsSection && recommendationsList) {
 
       return { item, score };
     })
-    .filter(result => result.score > 0)
+   
     .sort((a, b) => b.score - a.score)
     .slice(0, 3)
     .map(result => result.item);
