@@ -1398,7 +1398,34 @@ a.option-card:hover {
   outline: 3px solid #c5a15b;
   outline-offset: 3px;
 }
+.featured-properties-browse {
+  display: flex;
+  justify-content: center;
+  margin: 28px 0 8px;
+}
 
+.featured-properties-browse a {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #142b46;
+  color: #ffffff;
+  border: 1px solid #c5a15b;
+  border-radius: 7px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.featured-properties-browse a:hover,
+.featured-properties-browse a:focus-visible {
+  background: #c5a15b;
+  color: #142b46;
+}
+
+.featured-properties-browse a:focus-visible {
+  outline: 3px solid #142b46;
+  outline-offset: 3px;
+}
 @media (max-width: 800px) {
   #featured-properties-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2085,9 +2112,12 @@ fetch("https://haven-property-solutions-api.onrender.com/api/health")
     Discovering properties for you...
   </p>
 
-  <div class="properties" id="featured-properties-list"></div>
-</section>
+ <div class="properties" id="featured-properties-list"></div>
 
+<div class="featured-properties-browse">
+  <a href="#properties-list">Browse All Properties →</a>
+</div>
+</section>
 </div>
 
 
