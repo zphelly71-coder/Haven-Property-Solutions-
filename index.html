@@ -2895,7 +2895,9 @@ window.loadFeaturedProperties = async function () {
           : "Contact for price";
 
      const viewLink = document.createElement("a");
-viewLink.href = "#properties-list";
+viewLink.href =
+  "./property.html?id=" +
+  encodeURIComponent(String(property._id || property.id || ""));
 viewLink.className = "featured-property-link";
 viewLink.textContent = "View all properties";
 
