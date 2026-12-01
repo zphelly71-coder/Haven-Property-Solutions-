@@ -323,7 +323,15 @@
   font-size: 15px;
   box-sizing: border-box;
 }
-
+.Halwek-search-panel #search-bar {
+  min-height: 54px;
+  font-size: 16px;
+  border: 2px solid #c5a15b;
+}
+   .Halwek-search-panel #search-bar:focus {
+  border-color: #142b46;
+  box-shadow: 0 0 0 4px rgba(197, 161, 91, 0.22);
+}
 .Halwek-search-panel input:focus,
 .Halwek-search-panel select:focus {
   outline: none;
@@ -1846,7 +1854,7 @@ fetch("https://haven-property-solutions-api.onrender.com/api/health")
 <p data-i18n="searchDescription">Buy, rent or book a short stay with HALWEK Property Solutions.</p>
   <label for="search-bar">Search properties</label>
   <input type="text" id="search-bar"
-         placeholder="Search by property name or description">
+         placeholder="Try a property name, type or location">
 
   <details class="Halwek-filter-dropdown">
     <summary>
