@@ -105,20 +105,26 @@ function isValidMembership(membership) {
 }
 
 function hasPermission(role, permission) {
-  const permissions = ROLE_PERMISSIONS[role];
+  if (
+    typeof role !== "string" ||
+    !Object.hasOwn(ROLE_PERMISSIONS, role)
+  ) {
+    return false;
+  }
 
-  return Boolean(
-    permissions &&
-    permissions.includes(permission)
-  );
+  return ROLE_PERMISSIONS[role].includes(permission);
 }
 
 function getRolePermissions(role) {
-  return ROLE_PERMISSIONS[role]
-    ? [...ROLE_PERMISSIONS[role]]
-    : [];
-}
+  if (
+    typeof role !== "string" ||
+    !Object.hasOwn(ROLE_PERMISSIONS, role)
+  ) {
+    return [];
+  }
 
+  return [...ROLE_PERMISSIONS[role]];
+}
 function canMembershipPerform(membership, permission) {
   return Boolean(
     isValidMembership(membership) &&
