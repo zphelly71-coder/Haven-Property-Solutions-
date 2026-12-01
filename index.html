@@ -2277,7 +2277,33 @@ if (Array.isArray(property.images) && property.images.length > 0) {
 
 // Property title
 const title = document.createElement("h3");
-title.textContent = property.title || "Property listing";
+const titleLink = document.createElement("a");
+
+titleLink.href =
+  "./property.html?id=" +
+  encodeURIComponent(String(property._id || property.id || ""));
+
+titleLink.textContent = property.title || "Property listing";
+titleLink.style.color = "inherit";
+titleLink.style.textDecoration = "none";
+
+titleLink.addEventListener("mouseenter", () => {
+  titleLink.style.textDecoration = "underline";
+});
+
+titleLink.addEventListener("mouseleave", () => {
+  titleLink.style.textDecoration = "none";
+});
+
+titleLink.addEventListener("focus", () => {
+  titleLink.style.textDecoration = "underline";
+});
+
+titleLink.addEventListener("blur", () => {
+  titleLink.style.textDecoration = "none";
+});
+
+title.appendChild(titleLink);
 
 // Property type
 const type = document.createElement("p");
