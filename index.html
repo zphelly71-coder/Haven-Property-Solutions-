@@ -2846,19 +2846,33 @@ window.loadFeaturedProperties = async function () {
         : [];
 
       if (images.length > 0) {
-        const photo = document.createElement("img");
-        photo.className = "featured-property-photo";
-        photo.src = images[0];
-        photo.alt = property.title || "Featured property";
-        photo.loading = "lazy";
+  const photoLink = document.createElement("a");
 
-        photo.onerror = () => {
-          photo.style.display = "none";
-        };
+  photoLink.href =
+    "./property.html?id=" +
+    encodeURIComponent(String(property._id || property.id || ""));
 
-        card.appendChild(photo);
-      }
+  photoLink.setAttribute(
+    "aria-label",
+    "View details for " + (property.title || "featured property")
+  );
 
+  photoLink.style.display = "block";
+  photoLink.style.lineHeight = "0";
+
+  const photo = document.createElement("img");
+  photo.className = "featured-property-photo";
+  photo.src = images[0];
+  photo.alt = property.title || "Featured property";
+  photo.loading = "lazy";
+
+  photo.onerror = () => {
+    photo.style.display = "none";
+  };
+
+  photoLink.appendChild(photo);
+  card.appendChild(photoLink);
+}
       const info = document.createElement("div");
       info.className = "featured-property-info";
 
