@@ -660,6 +660,24 @@ h2 {
 .contact-section #contact-status {
   font-weight: 700;
   margin-top: 15px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+    background: #f1f5f9;
+  border-left: 4px solid #94a3b8;
+  color: #334155;
+}
+   .contact-section #contact-status[data-state="success"] {
+  background: #ecfdf5;
+  border-left-color: #16a34a;
+  color: #166534;
+}
+
+.contact-section #contact-status[data-state="error"] {
+  background: #fef2f2;
+  border-left-color: #dc2626;
+  color: #991b1b;
 }
    /* HALWEK premium website footer */
 .Halwek-footer {
@@ -3217,11 +3235,13 @@ document.getElementById("contact-form")
     const messageText = document.getElementById("message").value.trim();
 
     if (!name || !email || !messageText) {
+      status.dataset.state = "error";
       status.textContent = "Please fill in all three fields.";
       return;
     }
 
     button.disabled = true;
+    status.dataset.state = "sending";
     status.textContent = "Sending your message...";
 
     try {
@@ -3247,11 +3267,12 @@ document.getElementById("contact-form")
           result.message || "Unable to send your message."
         );
       }
-
+     status.dataset.state = "success";
       status.textContent =
         "Thank you! Your message has been submitted successfully.";
       form.reset();
     } catch (error) {
+      status.dataset.state = "error";
       status.textContent =
         error.message || "Unable to send your message. Please try again.";
     } finally {
