@@ -283,71 +283,139 @@ header p {
         padding: 14px;
       }
     }
-    /* HALWEK premium property page header */
+   /* HALWEK premium property page header */
 .property-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
   background: linear-gradient(135deg, #142b46, #203f60);
   padding: 16px 5%;
   border-bottom: 4px solid #c5a15b;
   box-shadow: 0 5px 18px rgba(20, 43, 70, 0.15);
+  box-sizing: border-box;
 }
 
-.property-brand {
-  display: block;
-  width: 100%;
-  max-width: 300px;
-  text-decoration: none;
-  flex-shrink: 1;
+.property-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.property-brand img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-.property-brand strong {
-  display: block;
-  color: #e6c783;
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.property-brand small {
-  display: block;
-  color: #ffffff;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  margin-top: 5px;
-}
-
-.property-header > p {
+.property-header-top p {
   color: #ffffff;
   font-size: 14px;
   margin: 0;
 }
 
+.property-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  color: #e6c783;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.property-brand img {
+  display: block;
+  flex: 0 0 190px;
+  width: 190px;
+  max-width: 28%;
+  height: 125px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.property-brand-name {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  line-height: 1;
+}
+
+.property-brand-title {
+  color: #e6c783;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(42px, 7vw, 88px);
+  font-weight: 900;
+  letter-spacing: clamp(8px, 2vw, 24px);
+  white-space: nowrap;
+}
+
+.property-brand-subtitle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  margin-top: 8px;
+  color: #e6c783;
+  font-family: Georgia, serif;
+  font-size: clamp(16px, 2vw, 25px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.property-brand-tagline {
+  color: #ffffff;
+  font-size: clamp(9px, 1.2vw, 14px);
+  letter-spacing: 3px;
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 700;
+}
+
 @media (max-width: 600px) {
   .property-header {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
+    gap: 14px;
     padding: 14px 16px;
   }
 
   .property-brand {
-  max-width: 250px;
-}
-    /* Final HALWEK property details styling */
-#property-content {
-  padding: 30px;
+    gap: 12px;
+  }
+
+  .property-brand img {
+    flex: 0 0 100px;
+    width: 100px;
+    max-width: 35%;
+    height: 95px;
+    padding: 5px;
+  }
+
+  .property-brand-title {
+    font-size: clamp(26px, 7vw, 42px);
+    letter-spacing: clamp(3px, 1.2vw, 8px);
+  }
+
+  .property-brand-subtitle {
+    gap: 10px;
+    margin-top: 6px;
+    font-size: clamp(11px, 3vw, 16px);
+    letter-spacing: 1px;
+  }
+
+  .property-brand-tagline {
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-top: 7px;
+  }
+
+  #property-content {
+    padding: 30px;
   }
 }
+   
 /* Premium HALWEK property gallery */
 .gallery-main {
   display: block;
