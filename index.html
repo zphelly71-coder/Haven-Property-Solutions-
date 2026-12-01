@@ -1347,6 +1347,15 @@ a.option-card:hover {
   font-size: 19px;
   line-height: 1.35;
 }
+   #featured-properties-list .featured-property-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+#featured-properties-list .featured-property-title-link:hover,
+#featured-properties-list .featured-property-title-link:focus-visible {
+  text-decoration: underline;
+}
 
 #featured-properties-list .featured-property-location {
   margin: 0;
@@ -2921,12 +2930,20 @@ photo.onerror = () => {
   photoLink.appendChild(photo);
   card.appendChild(photoLink);
 }
-      const info = document.createElement("div");
-      info.className = "featured-property-info";
+     const info = document.createElement("div");
+info.className = "featured-property-info";
 
-      const title = document.createElement("h3");
-      title.textContent = property.title || "Property listing";
+     const title = document.createElement("h3");
+const titleLink = document.createElement("a");
 
+titleLink.href =
+  "./property.html?id=" +
+  encodeURIComponent(String(property._id || property.id || ""));
+
+titleLink.textContent = property.title || "Property listing";
+titleLink.className = "featured-property-title-link";
+
+title.appendChild(titleLink);
       const location = document.createElement("p");
       location.className = "featured-property-location";
       location.textContent = property.location || "Location not specified";
