@@ -2870,7 +2870,12 @@ window.loadFeaturedProperties = async function () {
                 : "")
           : "Contact for price";
 
-      info.append(title, location, price);
+     const viewLink = document.createElement("a");
+viewLink.href = "#properties-list";
+viewLink.className = "featured-property-link";
+viewLink.textContent = "View all properties";
+
+info.append(title, location, price, viewLink);
       card.appendChild(info);
       list.appendChild(card);
     });
