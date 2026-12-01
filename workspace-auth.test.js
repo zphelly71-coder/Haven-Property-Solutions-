@@ -108,6 +108,19 @@ test("unknown roles return no permissions", () => {
   assert.equal(hasPermission("unknown", PERMISSIONS.PROPERTY_VIEW), false);
   assert.deepEqual(getRolePermissions("unknown"), []);
 });
+test("prototype property names are treated as unknown roles", () => {
+  for (const role of ["constructor", "toString", "__proto__"]) {
+    assert.equal(
+      hasPermission(role, PERMISSIONS.PROPERTY_VIEW),
+      false
+    );
+
+    assert.deepEqual(
+      getRolePermissions(role),
+      []
+    );
+  }
+});
 
 test("getRolePermissions returns a separate array", () => {
   const permissions = getRolePermissions(WORKSPACE_ROLES.STAFF);
