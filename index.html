@@ -637,7 +637,7 @@ h2 {
   box-shadow: 0 0 0 2px rgba(197, 161, 91, 0.15);
 } 
 
-.contact-section #contact-form input[type="submit"] {
+.contact-section #contact-form button[type="submit"] {
   width: 100%;
   min-height: 50px;
   padding: 13px 20px;
@@ -649,11 +649,14 @@ h2 {
   cursor: pointer;
 }
 
-.contact-section #contact-form input[type="submit"]:hover {
+.contact-section #contact-form button[type="submit"]:hover {
   background: #c5a15b;
   color: #142b46;
 }
-
+.contact-section #contact-form button[type="submit"]:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
 .contact-section #contact-status {
   font-weight: 700;
   margin-top: 15px;
