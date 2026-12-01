@@ -1312,6 +1312,22 @@ a.option-card:hover {
   object-fit: cover;
   display: block;
 }
+   #featured-properties-list .featured-property-card > a:first-child {
+  overflow: hidden;
+}
+
+#featured-properties-list .featured-property-photo {
+  transition: transform 0.25s ease;
+}
+
+#featured-properties-list .featured-property-card > a:first-child:hover .featured-property-photo {
+  transform: scale(1.04);
+}
+
+#featured-properties-list .featured-property-card > a:first-child:focus-visible {
+  outline: 3px solid #c5a15b;
+  outline-offset: -3px;
+}
 
 #featured-properties-list .featured-property-info {
   display: flex;
