@@ -1343,6 +1343,30 @@ a.option-card:hover {
   font-size: 15px;
   font-weight: 800;
 }
+   #featured-properties-list .featured-property-link {
+  align-self: flex-start;
+  display: inline-block;
+  margin-top: 4px;
+  padding: 10px 16px;
+  background: #142b46;
+  color: #ffffff;
+  border: 1px solid #c5a15b;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+#featured-properties-list .featured-property-link:hover {
+  background: #c5a15b;
+  color: #142b46;
+}
+
+#featured-properties-list .featured-property-link:focus-visible {
+  outline: 3px solid #c5a15b;
+  outline-offset: 3px;
+}
 
 @media (max-width: 800px) {
   #featured-properties-list {
