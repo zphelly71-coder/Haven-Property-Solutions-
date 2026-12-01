@@ -2888,9 +2888,9 @@ window.loadFeaturedProperties = async function () {
   photo.alt = property.title || "Featured property";
   photo.loading = "lazy";
 
-  photo.onerror = () => {
-    photo.style.display = "none";
-  };
+photo.onerror = () => {
+  photoLink.style.display = "none";
+};
 
   photoLink.appendChild(photo);
   card.appendChild(photoLink);
