@@ -3170,12 +3170,12 @@ src="https://www.openstreetmap.org/export/embed.html?bbox=34.5%2C-0.5%2C35.5%2C1
 
     <form id="contact-form">
       <label for="name">Name:</label>
-      <input type="text" id="name" name="name"><br><br>
+     <input type="text" id="name" name="name" autocomplete="name" maxlength="100" placeholder="Enter your full name" required>
       <label for="email">Email:</label>
-      <input type="email" id="email" name="email"><br><br>
+    <input type="email" id="email" name="email" autocomplete="email" maxlength="254" placeholder="Enter your email address" required>
       <label for="message">Message:</label>
-      <textarea id="message" name="message"></textarea><br><br>
-      <input type="submit" value="Send Message">
+      <textarea id="message" name="message" minlength="10" maxlength="2000" rows="5" placeholder="How can HALWEK Property Solutions help you?" required></textarea><br><br>
+     <button type="submit">Send Message</button>
     </form>
     
 <p id="contact-status" role="status" aria-live="polite"></p>
@@ -3187,7 +3187,7 @@ document.getElementById("contact-form")
     event.preventDefault();
 
     const form = this;
-    const button = form.querySelector('input[type="submit"]');
+    const button = form.querySelector('button[type="submit"]');
     const status = document.getElementById("contact-status");
 
     const name = document.getElementById("name").value.trim();
