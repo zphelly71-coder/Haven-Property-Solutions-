@@ -300,14 +300,24 @@ header p {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  background: #f4f1ea;
+  padding: 12px 5%;
+  border-bottom: 1px solid #e3d8c2;
+  box-sizing: border-box;
 }
 
 .property-header-top p {
-  color: #ffffff;
+  color: #142b46;
   font-size: 14px;
+  font-weight: 700;
   margin: 0;
 }
 
+@media (max-width: 600px) {
+  .property-header-top {
+    padding: 10px 16px;
+  }
+}
 .property-brand {
   display: flex;
   align-items: center;
