@@ -8,7 +8,8 @@ const crypto = require("crypto");
 const path = require("path");
 const bcrypt = require("bcryptjs");
 const {
-  resolveLandlordWorkspace
+  resolveLandlordWorkspace,
+  getLandlordPropertyFilter
 } = require("./workspace-login");
 
 const app = express();
@@ -1564,13 +1565,13 @@ app.get(
 
       const properties = await db.collection("properties")
         .find(
+  getLandlordPropertyFilter(
+  WORKSPACE_AUTH_ENABLED,
   WORKSPACE_AUTH_ENABLED
-    ? {
-        workspaceId: new ObjectId(req.workspaceId)
-      }
-    : {
-        landlordId: landlordObjectId
-      },
+    ? new ObjectId(req.workspaceId)
+    : null,
+  landlordObjectId
+),
   {
             projection: {
               title: 1,
