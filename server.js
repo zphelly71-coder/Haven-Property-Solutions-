@@ -337,9 +337,21 @@ function requireLandlord(req, res, next) {
     });
   }
 
-  req.landlordId = session.landlordId;
+req.landlordId = session.landlordId;
 
-  next();
+if (WORKSPACE_AUTH_ENABLED) {
+  if (!session.workspaceId || !session.workspaceRole) {
+    return res.status(403).json({
+      status: "error",
+      message: "Landlord workspace access is not configured"
+    });
+  }
+
+  req.workspaceId = session.workspaceId;
+  req.workspaceRole = session.workspaceRole;
+}
+
+next();
 }
 
 function requireTenant(req, res, next) {
@@ -1492,13 +1504,33 @@ app.post("/api/landlord/login", async (req, res) => {
         message: "Invalid email or password"
       });
     }
+let workspaceContext = null;
 
+if (WORKSPACE_AUTH_ENABLED) {
+  workspaceContext = await resolveLandlordWorkspace(
+    db,
+    landlord
+  );
+
+  if (!workspaceContext) {
+    return res.status(403).json({
+      status: "error",
+      message: "Active landlord workspace access is required"
+    });
+  }
+}
     const token = crypto.randomBytes(32).toString("hex");
 
     landlordSessions.set(token, {
-      landlordId: landlord._id.toString(),
-      expiresAt: Date.now() + SESSION_DURATION
-    });
+  landlordId: landlord._id.toString(),
+  ...(workspaceContext
+    ? {
+        workspaceId: workspaceContext.workspaceId,
+        workspaceRole: workspaceContext.role
+      }
+    : {}),
+  expiresAt: Date.now() + SESSION_DURATION
+});
 
     return res.json({
       status: "ok",
@@ -1532,10 +1564,14 @@ app.get(
 
       const properties = await db.collection("properties")
         .find(
-          {
-            landlordId: landlordObjectId
-          },
-          {
+  WORKSPACE_AUTH_ENABLED
+    ? {
+        workspaceId: new ObjectId(req.workspaceId)
+      }
+    : {
+        landlordId: landlordObjectId
+      },
+  {
             projection: {
               title: 1,
               description: 1,
