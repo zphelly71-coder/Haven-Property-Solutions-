@@ -7,11 +7,16 @@ const { MongoClient, ObjectId } = require("mongodb");
 const crypto = require("crypto");
 const path = require("path");
 const bcrypt = require("bcryptjs");
+const {
+  resolveLandlordWorkspace
+} = require("./workspace-login");
 
 const app = express();
 app.set("trust proxy", 1);
 
 const PORT = process.env.PORT || 3000;
+const WORKSPACE_AUTH_ENABLED =
+  process.env.WORKSPACE_AUTH_ENABLED === "true";
 const MONGODB_URI = process.env.MONGODB_URI;
 const DB_NAME =
   process.env.MONGODB_DB || "haven_property_solutions";
