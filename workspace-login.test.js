@@ -4,9 +4,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 
 const {
-  resolveLandlordWorkspace
+  resolveLandlordWorkspace,
+  getLandlordPropertyFilter
 } = require("./workspace-login");
-
 function createDb(workspace, membership) {
   return {
     collection(name) {
@@ -121,4 +121,32 @@ test("rejects membership with an invalid role", async () => {
   );
 
   assert.equal(result, null);
+});
+test("workspace mode filters properties by workspaceId", () => {
+  assert.deepEqual(
+    getLandlordPropertyFilter(
+      true,
+      "workspace-123",
+      "landlord-456"
+    ),
+    { workspaceId: "workspace-123" }
+  );
+});
+
+test("legacy mode filters properties by landlordId", () => {
+  assert.deepEqual(
+    getLandlordPropertyFilter(
+      false,
+      "workspace-123",
+      "landlord-456"
+    ),
+    { landlordId: "landlord-456" }
+  );
+});
+
+test("workspace mode fails closed without workspaceId", () => {
+  assert.throws(
+    () => getLandlordPropertyFilter(true, null, "landlord-456"),
+    /Workspace ID is required/
+  );
 });

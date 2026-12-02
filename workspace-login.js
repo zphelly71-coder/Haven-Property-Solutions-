@@ -58,7 +58,30 @@ async function resolveLandlordWorkspace(db, landlord) {
     role: membership.role
   };
 }
+function getLandlordPropertyFilter(
+  workspaceAuthEnabled,
+  workspaceId,
+  landlordId
+) {
+  if (workspaceAuthEnabled) {
+    if (!workspaceId) {
+      throw new Error(
+        "Workspace ID is required when workspace authorization is enabled"
+      );
+    }
 
+    return { workspaceId };
+  }
+
+  if (!landlordId) {
+    throw new Error(
+      "Landlord ID is required when workspace authorization is disabled"
+    );
+  }
+
+  return { landlordId };
+}
 module.exports = {
-  resolveLandlordWorkspace
+  resolveLandlordWorkspace,
+  getLandlordPropertyFilter
 };
